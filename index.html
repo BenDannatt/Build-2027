@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build 2027</title>
+<meta name="description" content="Daily fitness and money tracker">
+<meta name="theme-color" content="#0e1013">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Build 2027">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1013; --surface:#171a1f; --surface-2:#1f232a; --line:#2a2f37;
+  --text:#f2f4f7; --muted:#8b93a1; --accent:#c6f432; --accent-ink:#0e1013;
+  --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+header.top{position:sticky;top:0;z-index:5;background:rgba(14,16,19,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.02em;font-size:18px}
+.brand b{color:var(--accent)}
+.top small{color:var(--muted);font-size:13px}
+main{max-width:560px;margin:0 auto;padding:14px 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+h2{font-family:"Space Grotesk",sans-serif;font-size:22px;margin:8px 0 6px;letter-spacing:-.01em}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;min-width:0}
+.field:focus-within{border-color:var(--accent)}
+.field span{font-size:12px;color:var(--muted)}
+.field .in{display:flex;align-items:baseline;gap:6px}
+.field input{background:none;border:0;color:var(--text);font-size:22px;font-weight:600;font-family:"Space Grotesk",sans-serif;width:100%;min-width:0;padding:2px 0;outline:none}
+.field em{font-style:normal;color:var(--muted);font-size:13px}
+textarea{width:100%;margin-top:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:10px 12px;font:inherit;font-size:16px;min-height:64px;resize:vertical;outline:none}
+textarea:focus{border-color:var(--accent)}
+.bar{margin-bottom:14px}
+.bar:last-child{margin-bottom:0}
+.bar .lbl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;gap:8px}
+.bar .lbl b{font-weight:600}
+.bar .lbl span{color:var(--muted)}
+.track{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:var(--accent);transition:width .3s}
+.fill.good{background:var(--good)}.fill.warn{background:var(--warn)}.fill.bad{background:var(--bad)}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:rgba(198,244,50,.12);color:var(--accent)}
+.session ul{margin:6px 0 8px;padding-left:18px}
+.session li{margin:4px 0;font-size:15px}
+.session.done{border-color:rgba(198,244,50,.55)}
+.muted{color:var(--muted);font-size:14px;margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.check{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.check input{width:22px;height:22px;accent-color:var(--accent)}
+.datebar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.datebar button{background:var(--surface);border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:12px;font-size:20px;flex:none}
+.datebar div{text-align:center}
+.datebar strong{display:block;font-size:17px}
+.datebar span{font-size:12px;color:var(--accent);font-weight:600}
+.datebar .link{background:none;border:0;color:var(--muted);font-size:12px;width:auto;height:auto;text-decoration:underline}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--surface-2);border-radius:12px;padding:10px 12px;min-width:0}
+.stat span{font-size:12px;color:var(--muted);display:block}
+.stat b{font-family:"Space Grotesk",sans-serif;font-size:22px}
+.stat small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.good-t{color:var(--good)!important}.bad-t{color:var(--bad)!important}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--muted);font-weight:500;text-align:right;padding:6px 4px}
+td{text-align:right;padding:8px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+.btn{display:block;width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:14px;font-weight:700;font-size:15px}
+.btn.ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid rgba(248,113,113,.4)}
+.btn+.btn{margin-top:8px}
+.lift{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.lift label{font-size:14px}
+.mini{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;font-size:16px;font-family:inherit;outline:none;min-width:0}
+.mini:focus{border-color:var(--accent)}
+.lifthead{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.chart svg{width:100%;height:auto;display:block}
+.hist{list-style:none;padding:0;margin:0}
+.hist li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px;gap:8px}
+.hist li:first-child{border-top:0}
+.x{background:none;border:0;color:var(--muted);font-size:20px;line-height:1;padding:4px 8px}
+.big{font-family:"Space Grotesk",sans-serif;font-size:32px;font-weight:700;letter-spacing:-.02em}
+.timeline{list-style:none;padding:0;margin:0}
+.timeline li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.timeline li:first-child{border-top:0}
+.timeline time{color:var(--accent);font-weight:600;min-width:86px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.form .full{grid-column:1/-1}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:rgba(14,16,19,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav.tabs button{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;flex:1;padding:4px 0}
+nav.tabs button.on{color:var(--accent)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;transition:.25s;pointer-events:none;z-index:20;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:360px){.grid,.stats,.form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Build <b>2027</b></div>
+  <small id="hdr-date"></small>
+</header>
+
+<main id="view"></main>
+
+<nav class="tabs">
+  <button data-tab="today" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</button>
+  <button data-tab="week"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Week</button>
+  <button data-tab="money"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Money</button>
+  <button data-tab="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Goals</button>
+  <button data-tab="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>More</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+'use strict';
+const KEY = 'build2027:v1';
+const DEFAULTS = {
+  settings: {
+    kcal: 2200, protein: 195, steps: 18000, sleep: 7.5,
+    startWeight: 117, goalWeight: 100,
+    savingsGoal: 25000, savingsDeadline: '2027-12-31',
+    overdraftStart: 4100, spendCap: 1000
+  },
+  days: {},
+  weekly: {},
+  money: [{ date: '2026-12-01', overdraft: 4100, savings: 0, loan: 17871.02 }]
+};
+
+// Weekly plan, Monday first
+const PLAN = [
+  { title: 'Solo heavy upper', tag: 'Strength', items: ['Bench press 3×5–8','Weighted pull-ups 3×6–8','Overhead press 3×6–8','Chest-supported row 3×8–12','Incline DB press 2×8–12','Lateral raises 3×12–15','Curls + pushdowns 2–3×10–15'], note: 'Stop 1–2 reps short of failure. Top of the range on every set → add 2.5kg next week.' },
+  { title: 'Lower class', tag: 'Class', items: ['6am lower session'], note: 'Push it. Log any squat or deadlift numbers in Week.' },
+  { title: 'Cardio class', tag: 'Conditioning', items: ['6am cardio session'], note: 'Around 80% effort. Save all-out efforts.' },
+  { title: 'Upper class', tag: 'Class', items: ['6am upper session'], note: 'Steady, quality reps.' },
+  { title: 'Lower class', tag: 'Class', items: ['6am lower session'], note: 'Full effort.' },
+  { title: 'Cardio or long walk', tag: 'Optional', items: ['Cardio class, or a 60–90 min walk'], note: 'Optional while cutting. Recovery first.' },
+  { title: 'Rest', tag: 'Recovery', items: ['Easy walking for steps only'], note: 'Full rest. Aim for 7.5h+ sleep.' }
+];
+
+const LIFTS = [
+  { id: 'bench', label: 'Bench' },
+  { id: 'pullup', label: 'Pull-up (+kg)' },
+  { id: 'ohp', label: 'Overhead press' },
+  { id: 'squat', label: 'Squat' }
+];
+
+/* ---------- storage ---------- */
+function load() {
+  const d = JSON.parse(JSON.stringify(DEFAULTS));
+  let s = null;
+  try { const raw = localStorage.getItem(KEY); if (raw) s = JSON.parse(raw); } catch (e) {}
+  if (!s || typeof s !== 'object') return d;
+  return {
+    settings: { ...d.settings, ...(s.settings || {}) },
+    days: s.days && typeof s.days === 'object' ? s.days : {},
+    weekly: s.weekly && typeof s.weekly === 'object' ? s.weekly : {},
+    money: Array.isArray(s.money) ? s.money : d.money
+  };
+}
+let S = load();
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { toast('Couldn’t save on this device'); }
+}
+
+/* ---------- dates ---------- */
+const pad = n => String(n).padStart(2, '0');
+const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const todayKey = () => key(new Date());
+const addDays = (k, n) => { const d = parse(k); d.setDate(d.getDate() + n); return key(d); };
+const mondayOf = k => { const d = parse(k); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return key(d); };
+const weekDays = start => Array.from({ length: 7 }, (_, i) => addDays(start, i));
+const dow = k => (parse(k).getDay() + 6) % 7;
+const fmtDate = k => parse(k).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const fmtShort = k => parse(k).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+/* ---------- helpers ---------- */
+const isNum = v => typeof v === 'number' && !isNaN(v);
+const avg = a => { const f = a.filter(isNum); return f.length ? f.reduce((s, x) => s + x, 0) / f.length : null; };
+const sum = a => a.filter(isNum).reduce((s, x) => s + x, 0);
+const vals = (keys, f) => keys.map(k => S.days[k] && S.days[k][f]);
+const fmt = (v, dp = 0) => isNum(v) ? v.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp }) : '–';
+const gbp = v => isNum(v) ? '£' + Math.round(v).toLocaleString('en-GB') : '–';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function rollAvg(k) { return avg(Array.from({ length: 7 }, (_, i) => S.days[addDays(k, -i)]?.weight)); }
+function latestWeight() {
+  const ks = Object.keys(S.days).filter(k => isNum(S.days[k].weight)).sort();
+  return ks.length ? { k: ks[ks.length - 1], w: S.days[ks[ks.length - 1]].weight } : null;
+}
+function currentWeight() {
+  const r = rollAvg(todayKey());
+  if (isNum(r)) return r;
+  const l = latestWeight();
+  return l ? l.w : S.settings.startWeight;
+}
+function latestMoney() {
+  const m = [...S.money].sort((a, b) => a.date.localeCompare(b.date));
+  return m[m.length - 1] || { date: todayKey(), overdraft: 0, savings: 0, loan: 0 };
+}
+
+let toastT;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function bar(label, val, target, mode, unit = '', dp = 0) {
+  const v = isNum(val) ? val : 0;
+  const pct = target ? clamp(v / target * 100, 0, 100) : 0;
+  let cls = '';
+  if (isNum(val)) {
+    if (mode === 'min') cls = v >= target ? 'good' : '';
+    else cls = v <= target ? 'good' : (v <= target * 1.1 ? 'warn' : 'bad');
+  }
+  return `<div class="bar"><div class="lbl"><b>${label}</b><span>${isNum(val) ? fmt(val, dp) : '–'} / ${fmt(target, dp)}${unit}</span></div>
+    <div class="track"><div class="fill ${cls}" style="width:${pct}%"></div></div></div>`;
+}
+
+/* ---------- state for views ---------- */
+let tab = 'today';
+let cur = todayKey();
+let weekCur = mondayOf(todayKey());
+
+/* ---------- TODAY ---------- */
+function field(f, label, unit, mode = 'decimal', step = 'any') {
+  const v = S.days[cur]?.[f];
+  return `<label class="field"><span>${label}</span><div class="in">
+    <input type="number" inputmode="${mode}" step="${step}" data-field="${f}" value="${isNum(v) ? v : ''}" placeholder="–">
+    <em>${unit}</em></div></label>`;
+}
+function targetsHTML() {
+  const d = S.days[cur] || {}, s = S.settings;
+  return bar('Calories', d.kcal, s.kcal, 'max', ' kcal') +
+    bar('Protein', d.protein, s.protein, 'min', 'g') +
+    bar('Steps', d.steps, s.steps, 'min') +
+    bar('Sleep', d.sleep, s.sleep, 'min', 'h', 1);
+}
+function budgetHTML() {
+  const s = S.settings, wk = weekDays(mondayOf(cur));
+  const used = sum(vals(wk, 'kcal'));
+  const budget = s.kcal * 7;
+  const logged = wk.filter(k => isNum(S.days[k]?.kcal)).length;
+  const left = budget - used, daysLeft = 7 - logged;
+  const pct = clamp(used / budget * 100, 0, 100);
+  const cls = left >= 0 ? 'good' : 'bad';
+  return `<div class="bar"><div class="lbl"><b>${fmt(used)} used</b><span>of ${fmt(budget)} kcal</span></div>
+    <div class="track"><div class="fill ${cls}" style="width:${pct}%"></div></div></div>
+    <p class="muted">${left >= 0 ? `${fmt(left)} kcal left` : `${fmt(-left)} kcal over`}${daysLeft > 0 ? ` · ${fmt(left / daysLeft)} a day for the ${daysLeft} unlogged day${daysLeft > 1 ? 's' : ''}` : ''}</p>`;
+}
+function viewToday() {
+  const d = S.days[cur] || {}, p = PLAN[dow(cur)], isToday = cur === todayKey();
+  return `
+  <section class="datebar">
+    <button data-act="prev" aria-label="Previous day">‹</button>
+    <div><strong>${fmtDate(cur)}</strong>${isToday ? '<span>Today</span>' : '<button class="link" data-act="gotoday">Back to today</button>'}</div>
+    <button data-act="next" aria-label="Next day">›</button>
+  </section>
+  <section class="card session ${d.trained ? 'done' : ''}" id="session">
+    <div class="row"><span class="pill">${p.tag}</span>
+      <label class="check"><input type="checkbox" data-field="trained" ${d.trained ? 'checked' : ''}> Done</label></div>
+    <h2>${p.title}</h2>
+    <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    <p class="muted">${p.note}</p>
+  </section>
+  <section class="card"><h3>Log</h3>
+    <div class="grid">
+      ${field('weight', 'Weight', 'kg')}
+      ${field('kcal', 'Calories', 'kcal', 'numeric', '1')}
+      ${field('protein', 'Protein', 'g', 'numeric', '1')}
+      ${field('steps', 'Steps', '', 'numeric', '1')}
+      ${field('sleep', 'Sleep', 'h')}
+      ${field('spend', 'Spend', '£')}
+    </div>
+    <textarea data-field="note" placeholder="Notes: how you felt, social plans, anything off-plan">${esc(d.note)}</textarea>
+  </section>
+  <section class="card"><h3>Targets</h3><div id="targets">${targetsHTML()}</div></section>
+  <section class="card"><h3>Weekly calorie budget</h3><div id="budget">${budgetHTML()}</div></section>`;
+}
+function setDay(el) {
+  const f = el.dataset.field;
+  const d = S.days[cur] || (S.days[cur] = {});
+  if (el.type === 'checkbox') d[f] = el.checked;
+  else if (f === 'note') d.note = el.value;
+  else {
+    const v = parseFloat(el.value);
+    if (el.value === '' || isNaN(v)) delete d[f]; else d[f] = v;
+  }
+  if (!d.note) delete d.note;
+  if (!d.trained) delete d.trained;
+  if (!Object.keys(d).length) delete S.days[cur];
+  save();
+  if (f === 'trained') document.getElementById('session').classList.toggle('done', el.checked);
+  const t = document.getElementById('targets'), b = document.getElementById('budget');
+  if (t) t.innerHTML = targetsHTML();
+  if (b) b.innerHTML = budgetHTML();
+}
+
+/* ---------- WEEK ---------- */
+function weekStats(start) {
+  const ks = weekDays(start);
+  return {
+    weight: avg(vals(ks, 'weight')),
+    kcal: avg(vals(ks, 'kcal')),
+    protein: avg(vals(ks, 'protein')),
+    steps: avg(vals(ks, 'steps')),
+    sleep: avg(vals(ks, 'sleep')),
+    sessions: ks.filter(k => S.days[k]?.trained).length
+  };
+}
+function chartHTML(endKey) {
+  const n = 42, W = 340, H = 160, px = 10;
+  const ks = Array.from({ length: n }, (_, i) => addDays(endKey, i - n + 1));
+  const pts = ks.map(k => S.days[k]?.weight);
+  const roll = ks.map(k => isNum(S.days[k]?.weight) || k <= todayKey() ? rollAvg(k) : null);
+  const all = [...pts, ...roll].filter(isNum);
+  if (!all.length) return '<p class="muted">Log a few morning weigh-ins to see your trend.</p>';
+  let min = Math.min(...all), max = Math.max(...all);
+  if (max - min < 2) { const m = (max + min) / 2; min = m - 1; max = m + 1; }
+  min -= .3; max += .3;
+  const x = i => px + i * (W - 2 * px) / (n - 1);
+  const y = v => 10 + (max - v) * (H - 34) / (max - min);
+  let path = '', open = false;
+  roll.forEach((v, i) => {
+    if (isNum(v)) { path += `${open ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)} `; open = true; }
+    else open = false;
+  });
+  const dots = pts.map((v, i) => isNum(v) ? `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.6" fill="#8b93a1"/>` : '').join('');
+  const goal = S.settings.goalWeight;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight trend, last 6 weeks">
+    <line x1="${px}" x2="${W - px}" y1="${y(max - .3)}" y2="${y(max - .3)}" stroke="#2a2f37"/>
+    <line x1="${px}" x2="${W - px}" y1="${y(min + .3)}" y2="${y(min + .3)}" stroke="#2a2f37"/>
+    ${goal >= min && goal <= max ? `<line x1="${px}" x2="${W - px}" y1="${y(goal)}" y2="${y(goal)}" stroke="#4ade80" stroke-dasharray="4 4"/>` : ''}
+    ${dots}
+    <path d="${path}" fill="none" stroke="#c6f432" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="${px}" y="${y(max - .3) - 2}" fill="#8b93a1" font-size="10">${fmt(max - .3, 1)}kg</text>
+    <text x="${px}" y="${y(min + .3) + 12}" fill="#8b93a1" font-size="10">${fmt(min + .3, 1)}kg</text>
+    <text x="${px}" y="${H - 4}" fill="#8b93a1" font-size="10">${fmtShort(ks[0])}</text>
+    <text x="${W - px}" y="${H - 4}" fill="#8b93a1" font-size="10" text-anchor="end">${fmtShort(ks[n - 1])}</text>
+  </svg><p class="muted" style="margin-top:6px">Line = 7-day average · dots = daily weigh-ins</p>`;
+}
+function viewWeek() {
+  const s = S.settings, ws = weekStats(weekCur), prev = weekStats(addDays(weekCur, -7));
+  const change = isNum(ws.weight) && isNum(prev.weight) ? ws.weight - prev.weight : null;
+  const w = S.weekly[weekCur] || {}, pw = S.weekly[addDays(weekCur, -7)] || {};
+  const ks = weekDays(weekCur), end = addDays(weekCur, 6);
+  const liftRows = LIFTS.map(l => `<div class="lift"><label>${l.label}</label>
+      <input class="mini" type="number" inputmode="decimal" step="any" data-wk="${l.id}.kg" value="${isNum(w[l.id]?.kg) ? w[l.id].kg : ''}" placeholder="${isNum(pw[l.id]?.kg) ? pw[l.id].kg : 'kg'}">
+      <input class="mini" type="number" inputmode="numeric" step="1" data-wk="${l.id}.reps" value="${isNum(w[l.id]?.reps) ? w[l.id].reps : ''}" placeholder="${isNum(pw[l.id]?.reps) ? pw[l.id].reps : 'reps'}"></div>`).join('');
+  return `
+  <section class="datebar">
+    <button data-act="wprev" aria-label="Previous week">‹</button>
+    <div><strong>${fmtShort(weekCur)} – ${fmtShort(end)}</strong>${weekCur === mondayOf(todayKey()) ? '<span>This week</span>' : '<button class="link" data-act="wnow">Back to this week</button>'}</div>
+    <button data-act="wnext" aria-label="Next week">›</button>
+  </section>
+  <section class="card"><h3>Week summary</h3><div class="stats">
+    <div class="stat"><span>Avg weight</span><b>${fmt(ws.weight, 1)}</b><small class="${isNum(change) ? (change <= 0 ? 'good-t' : 'bad-t') : ''}">${isNum(change) ? (change > 0 ? '+' : '') + fmt(change, 1) + 'kg vs last week' : 'kg'}</small></div>
+    <div class="stat"><span>Avg calories</span><b>${fmt(ws.kcal)}</b><small>target ${fmt(s.kcal)}</small></div>
+    <div class="stat"><span>Avg protein</span><b>${fmt(ws.protein)}g</b><small>target ${fmt(s.protein)}g</small></div>
+    <div class="stat"><span>Avg steps</span><b>${fmt(ws.steps)}</b><small>target ${fmt(s.steps)}</small></div>
+    <div class="stat"><span>Sessions</span><b>${ws.sessions}/6</b><small>incl. optional Sat</small></div>
+    <div class="stat"><span>Avg sleep</span><b>${fmt(ws.sleep, 1)}h</b><small>target ${fmt(s.sleep, 1)}h</small></div>
+  </div></section>
+  <section class="card chart"><h3>Weight trend · 6 weeks</h3>${chartHTML(end < todayKey() ? end : todayKey())}</section>
+  <section class="card"><h3>Weekly check-in</h3>
+    <div class="grid" style="margin-bottom:14px">
+      <label class="field"><span>Waist at navel</span><div class="in">
+        <input type="number" inputmode="decimal" step="any" data-wk="waist" value="${isNum(w.waist) ? w.waist : ''}" placeholder="${isNum(pw.waist) ? pw.waist : '–'}"><em>in</em></div></label>
+      <label class="field"><span>Last week</span><div class="in"><input disabled value="${isNum(pw.waist) ? pw.waist : '–'}"><em>in</em></div></label>
+    </div>
+    <div class="lifthead"><span>Top set</span><span>kg</span><span>reps</span></div>
+    ${liftRows}
+    <p class="muted">Grey numbers are last week's. Beat or match them.</p>
+  </section>
+  <section class="card"><h3>Days</h3><div class="tablewrap"><table>
+    <tr><th>Day</th><th>kg</th><th>kcal</th><th>Protein</th><th>Steps</th><th>✓</th></tr>
+    ${ks.map(k => { const d = S.days[k] || {}; return `<tr><td>${parse(k).toLocaleDateString('en-GB', { weekday: 'short' })}</td><td>${fmt(d.weight, 1)}</td><td>${fmt(d.kcal)}</td><td>${fmt(d.protein)}</td><td>${fmt(d.steps)}</td><td>${d.trained ? '✓' : ''}</td></tr>`; }).join('')}
+  </table></div></section>
+  <button class="btn" data-act="copy">Copy week summary for Claude</button>`;
+}
+function setWeekly(el) {
+  const [a, b] = el.dataset.wk.split('.');
+  const w = S.weekly[weekCur] || (S.weekly[weekCur] = {});
+  const v = parseFloat(el.value), ok = el.value !== '' && !isNaN(v);
+  if (b) { w[a] = w[a] || {}; if (ok) w[a][b] = v; else delete w[a][b]; if (!Object.keys(w[a]).length) delete w[a]; }
+  else { if (ok) w[a] = v; else delete w[a]; }
+  if (!Object.keys(w).length) delete S.weekly[weekCur];
+  save();
+}
+function weekSummary() {
+  const s = S.settings, ws = weekStats(weekCur), prev = weekStats(addDays(weekCur, -7));
+  const w = S.weekly[weekCur] || {}, m = latestMoney();
+  const ch = isNum(ws.weight) && isNum(prev.weight) ? ws.weight - prev.weight : null;
+  const lifts = LIFTS.map(l => w[l.id] ? `${l.label} ${fmt(w[l.id].kg, 1)}kg × ${fmt(w[l.id].reps)}` : null).filter(Boolean).join(', ') || 'not logged';
+  return [
+    `Build 2027 · week of ${fmtShort(weekCur)}`,
+    `Avg weight: ${fmt(ws.weight, 1)}kg (${isNum(ch) ? (ch > 0 ? '+' : '') + fmt(ch, 1) + 'kg vs last week' : 'no comparison'})`,
+    `Avg calories: ${fmt(ws.kcal)} (target ${fmt(s.kcal)}) · protein ${fmt(ws.protein)}g (target ${fmt(s.protein)}g)`,
+    `Avg steps: ${fmt(ws.steps)} (target ${fmt(s.steps)}) · avg sleep ${fmt(ws.sleep, 1)}h`,
+    `Sessions done: ${ws.sessions}/6`,
+    `Waist: ${isNum(w.waist) ? w.waist + 'in' : 'not logged'}`,
+    `Lifts: ${lifts}`,
+    `Money (as of ${fmtShort(m.date)}): overdraft ${gbp(m.overdraft)}, savings ${gbp(m.savings)}, HSBC loan ${gbp(m.loan)}`
+  ].join('\n');
+}
+
+/* ---------- MONEY ---------- */
+function monthsLeft() {
+  const now = new Date(), dl = parse(S.settings.savingsDeadline);
+  return Math.max(1, (dl.getFullYear() - now.getFullYear()) * 12 + (dl.getMonth() - now.getMonth()) + 1);
+}
+function viewMoney() {
+  const s = S.settings, m = latestMoney(), ml = monthsLeft();
+  const need = Math.max(0, s.savingsGoal - (m.savings || 0) + (m.overdraft || 0)) / ml;
+  const t = todayKey(), mk = t.slice(0, 7);
+  const monthSpend = sum(Object.keys(S.days).filter(k => k.startsWith(mk)).map(k => S.days[k].spend));
+  const odPaid = s.overdraftStart ? (s.overdraftStart - (m.overdraft || 0)) / s.overdraftStart * 100 : 100;
+  const hist = [...S.money].map((x, i) => ({ ...x, i })).sort((a, b) => b.date.localeCompare(a.date));
+  return `
+  <section class="card"><h3>Position · ${fmtDate(m.date)}</h3><div class="stats">
+    <div class="stat"><span>Overdraft</span><b>${gbp(m.overdraft)}</b><small>${fmt(clamp(odPaid, 0, 100))}% cleared</small></div>
+    <div class="stat"><span>Savings</span><b>${gbp(m.savings)}</b><small>of ${gbp(s.savingsGoal)}</small></div>
+    <div class="stat"><span>HSBC loan</span><b>${gbp(m.loan)}</b><small>£470/month</small></div>
+    <div class="stat"><span>Needed / month</span><b>${gbp(need)}</b><small>${ml} months to deadline</small></div>
+  </div></section>
+  <section class="card"><h3>Progress</h3>
+    ${bar('Overdraft cleared', (s.overdraftStart - (m.overdraft || 0)), s.overdraftStart, 'min', '')}
+    ${bar('Savings', m.savings || 0, s.savingsGoal, 'min', '')}
+  </section>
+  <section class="card"><h3>Everyday spend · ${parse(t).toLocaleDateString('en-GB', { month: 'long' })}</h3>
+    ${bar('Spend so far', monthSpend, s.spendCap, 'max', '')}
+    <p class="muted">Add your daily card spend in Today. Cap: ${gbp(s.spendCap)} a month.</p>
+  </section>
+  <section class="card"><h3>Update balances</h3>
+    <div class="form">
+      <label class="full">Date<input class="mini" type="date" id="m-date" value="${t}"></label>
+      <label>Overdraft (£)<input class="mini" type="number" inputmode="decimal" step="any" id="m-od" value="${m.overdraft ?? ''}"></label>
+      <label>Savings (£)<input class="mini" type="number" inputmode="decimal" step="any" id="m-sav" value="${m.savings ?? ''}"></label>
+      <label class="full">HSBC loan (£)<input class="mini" type="number" inputmode="decimal" step="any" id="m-loan" value="${m.loan ?? ''}"></label>
+    </div>
+    <button class="btn" data-act="savemoney">Save snapshot</button>
+  </section>
+  <section class="card"><h3>History</h3><ul class="hist">
+    ${hist.map(x => `<li><span>${fmtShort(x.date)}</span><span>OD ${gbp(x.overdraft)} · Sav ${gbp(x.savings)} · Loan ${gbp(x.loan)}</span><button class="x" data-act="delmoney" data-i="${x.i}" aria-label="Delete">×</button></li>`).join('') || '<li class="muted">No snapshots yet</li>'}
+  </ul></section>`;
+}
+function saveMoney() {
+  const g = id => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; };
+  const date = document.getElementById('m-date').value || todayKey();
+  const entry = { date, overdraft: g('m-od'), savings: g('m-sav'), loan: g('m-loan') };
+  S.money = S.money.filter(x => x.date !== date).concat(entry).sort((a, b) => a.date.localeCompare(b.date));
+  save(); render(); toast('Balances saved');
+}
+
+/* ---------- GOALS ---------- */
+function viewGoals() {
+  const s = S.settings, w = currentWeight(), m = latestMoney();
+  const lost = s.startWeight - w, total = s.startWeight - s.goalWeight;
+  return `
+  <section class="card"><h3>Weight</h3>
+    <div class="row"><div class="big">${fmt(w, 1)}<span class="muted" style="font-size:16px"> kg</span></div><span class="muted">goal ${fmt(s.goalWeight)}kg</span></div>
+    <p class="muted" style="margin:6px 0 12px">${lost >= 0 ? fmt(lost, 1) + 'kg down' : fmt(-lost, 1) + 'kg up'} from ${fmt(s.startWeight)}kg · ${fmt(Math.max(0, w - s.goalWeight), 1)}kg to go</p>
+    ${bar('Progress', Math.max(0, lost), total, 'min', 'kg', 1)}
+  </section>
+  <section class="card"><h3>Overdraft</h3>
+    <div class="row"><div class="big">${gbp(m.overdraft)}</div><span class="muted">goal £0</span></div>
+    <div style="margin-top:12px">${bar('Cleared', s.overdraftStart - (m.overdraft || 0), s.overdraftStart, 'min')}</div>
+  </section>
+  <section class="card"><h3>Savings</h3>
+    <div class="row"><div class="big">${gbp(m.savings)}</div><span class="muted">goal ${gbp(s.savingsGoal)} by ${parse(s.savingsDeadline).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}</span></div>
+    <div style="margin-top:12px">${bar('Saved', m.savings || 0, s.savingsGoal, 'min')}</div>
+  </section>
+  <section class="card"><h3>The plan</h3><ul class="timeline">
+    <li><time>Dec–Feb</time><span>Clear the overdraft. Cut at 2,200 kcal, 18k+ steps.</span></li>
+    <li><time>Dec–Apr</time><span>Cut to ~105kg, keeping your lifts strong.</span></li>
+    <li><time>May–Dec</time><span>Build: maintenance +200–300 kcal, progressive lifting.</span></li>
+    <li><time>Monthly</time><span>£1,200+ to savings on payday (last Friday).</span></li>
+    <li><time>Dec 2027</time><span>£25k saved. House deposit ready.</span></li>
+    <li><time>Early 2028</time><span>Short gentle trim, then hold steady. Ready for kids.</span></li>
+  </ul></section>`;
+}
+
+/* ---------- MORE ---------- */
+function setField(k, label, unit, type = 'number') {
+  const v = S.settings[k];
+  return `<label class="${type === 'date' ? 'full' : ''}">${label}${unit ? ` (${unit})` : ''}<input class="mini" type="${type}" ${type === 'number' ? 'inputmode="decimal" step="any"' : ''} data-set="${k}" value="${esc(v)}"></label>`;
+}
+function viewMore() {
+  return `
+  <section class="card"><h3>Daily targets</h3><div class="form">
+    ${setField('kcal', 'Calories', 'kcal')}${setField('protein', 'Protein', 'g')}
+    ${setField('steps', 'Steps', '')}${setField('sleep', 'Sleep', 'h')}
+  </div></section>
+  <section class="card"><h3>Goals</h3><div class="form">
+    ${setField('startWeight', 'Start weight', 'kg')}${setField('goalWeight', 'Goal weight', 'kg')}
+    ${setField('savingsGoal', 'Savings goal', '£')}${setField('spendCap', 'Monthly spend cap', '£')}
+    ${setField('overdraftStart', 'Overdraft at start', '£')}
+    ${setField('savingsDeadline', 'Savings deadline', '', 'date')}
+  </div></section>
+  <section class="card"><h3>Your data</h3>
+    <p class="muted" style="margin-bottom:12px">Everything is stored on this device only. Back it up now and then.</p>
+    <button class="btn ghost" data-act="export">Download backup</button>
+    <button class="btn ghost" data-act="copybackup">Copy backup to clipboard</button>
+    <button class="btn ghost" data-act="import">Restore from backup file</button>
+    <input type="file" id="importfile" accept="application/json,.json" hidden>
+    <button class="btn danger" data-act="reset">Reset everything</button>
+  </section>`;
+}
+function setSetting(el) {
+  const k = el.dataset.set;
+  if (el.type === 'date') { if (el.value) S.settings[k] = el.value; }
+  else { const v = parseFloat(el.value); if (!isNaN(v)) S.settings[k] = v; }
+  save();
+}
+
+/* ---------- clipboard ---------- */
+function copyText(text, ok) {
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(ok); } catch (e) { toast('Copy failed'); }
+    ta.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast(ok), fallback);
+  else fallback();
+}
+
+/* ---------- render + events ---------- */
+const VIEWS = { today: viewToday, week: viewWeek, money: viewMoney, goals: viewGoals, more: viewMore };
+function render() {
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  document.getElementById('view').innerHTML = VIEWS[tab]();
+  document.getElementById('hdr-date').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+}
+
+document.querySelector('nav.tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  tab = b.dataset.tab; render(); window.scrollTo(0, 0);
+});
+
+const view = document.getElementById('view');
+view.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.field && el.type !== 'checkbox') setDay(el);
+  else if (el.dataset.wk) setWeekly(el);
+  else if (el.dataset.set) setSetting(el);
+});
+view.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.field && el.type === 'checkbox') setDay(el);
+  if (el.id === 'importfile' && el.files[0]) {
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(r.result);
+        if (!d || typeof d !== 'object' || !d.settings) throw new Error();
+        localStorage.setItem(KEY, JSON.stringify(d));
+        S = load(); render(); toast('Backup restored');
+      } catch (err) { toast('That file isn’t a valid backup'); }
+    };
+    r.readAsText(el.files[0]);
+  }
+});
+view.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'prev') { cur = addDays(cur, -1); render(); }
+  else if (a === 'next') { cur = addDays(cur, 1); render(); }
+  else if (a === 'gotoday') { cur = todayKey(); render(); }
+  else if (a === 'wprev') { weekCur = addDays(weekCur, -7); render(); }
+  else if (a === 'wnext') { weekCur = addDays(weekCur, 7); render(); }
+  else if (a === 'wnow') { weekCur = mondayOf(todayKey()); render(); }
+  else if (a === 'copy') copyText(weekSummary(), 'Summary copied. Paste it to Claude');
+  else if (a === 'savemoney') saveMoney();
+  else if (a === 'delmoney') { if (confirm('Delete this snapshot?')) { S.money.splice(+b.dataset.i, 1); save(); render(); } }
+  else if (a === 'export') {
+    const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href = url; link.download = `build2027-backup-${todayKey()}.json`;
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  else if (a === 'copybackup') copyText(JSON.stringify(S), 'Backup copied');
+  else if (a === 'import') document.getElementById('importfile').click();
+  else if (a === 'reset') {
+    if (confirm('Delete all your data on this device? This can’t be undone.')) {
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      S = load(); render(); toast('Reset done');
+    }
+  }
+});
+
+// Refresh "today" if the app is reopened on a new day
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && tab === 'today' && cur !== todayKey() && !document.activeElement?.matches('input,textarea')) {
+    // only jump if the user was viewing the previous "today"
+    if (cur === addDays(todayKey(), -1)) { cur = todayKey(); render(); }
+  }
+});
+
+render();
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
